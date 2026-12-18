@@ -1,6 +1,6 @@
-# Pomodoro
+# PoMoo
 
-A calm, personal Pomodoro timer. No backend: everything is stored in this browser's localStorage.
+PoMoo is a calm, personal Pomodoro timer. No backend: everything is stored in this browser's localStorage.
 
 ```sh
 npm install

@@ -131,7 +131,7 @@ export function SettingsScreen() {
         </button>
       </div>
 
-      <p className="version">Pomodoro {APP_VERSION} · Your data stays in this browser.</p>
+      <p className="version">PoMoo {APP_VERSION} · Your data stays in this browser.</p>
     </section>
   );
 }

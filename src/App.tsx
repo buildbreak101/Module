@@ -26,7 +26,7 @@ export function App() {
   const remaining = remainingMs({ timer: t, activePreset: data.activePreset }, now);
   const phaseName = t.status === 'idle' ? null : t.phase === 'focus' ? 'Focus' : 'Break';
   useDocumentTitle(
-    t.status === 'idle' ? 'Pomodoro' : `${t.status === 'paused' ? '⏸ ' : ''}${formatClock(remaining)} · ${phaseName}`,
+    t.status === 'idle' ? 'PoMoo' : `${t.status === 'paused' ? '⏸ ' : ''}${formatClock(remaining)} · ${phaseName}`,
   );
 
   const phase = t.status === 'idle' ? 'idle' : t.phase;
