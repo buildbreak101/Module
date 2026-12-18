@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light;
+
+  /* Colour */
+  --bg: #f7f5f0;
+  --surface: #fffdf9;
+  --text: #3b3833;
+  --text-soft: #6f6a62;
+  --muted: #9a958c;
+  --line: #e7e2d8;
+  --focus: #7c9883;
+  --focus-soft: #e6ede7;
+  --break: #7f97ab;
+  --break-soft: #e5ebf0;
+  --on-accent: #ffffff;
+  --accent: var(--focus);
+  --accent-soft: var(--focus-soft);
+
+  /* Type */
+  --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+
+  /* Space (8 px scale) */
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: 2rem;
+  --s6: 3rem;
+
+  --radius: 14px;
+  --radius-pill: 999px;
+  --touch: 44px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-calm: 300ms;
+}
+
+/* Warm charcoal rather than black; accents lifted slightly so they stay soft but readable. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #1b1c1a;
+  --surface: #242522;
+  --text: #e8e4dc;
+  --text-soft: #b5b0a6;
+  --muted: #858077;
+  --line: #34352f;
+  --focus: #93b19a;
+  --focus-soft: #2a342d;
+  --break: #93abbf;
+  --break-soft: #28303a;
+  --on-accent: #1b1c1a;
+}
+
+:root[data-phase='break'] {
+  --accent: var(--break);
+  --accent-soft: var(--break-soft);
+}
