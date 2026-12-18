@@ -6,6 +6,7 @@ import {
   useMemo,
   useReducer,
   useRef,
+  useState,
   type ReactNode,
 } from 'react';
 import { phaseMinutes } from '../domain/presets';
@@ -167,6 +168,8 @@ export function loadInitialState(store: StorageLike, now = Date.now()): AppState
 
 interface AppContextValue {
   state: AppState;
+  /** Goes up by one each time a focus session finishes while the app is open. Not persisted. */
+  celebration: number;
   timer: (event: TimerEvent) => void;
   completeOnboarding: (name: string, preset: PresetId, firstTask: string | null) => void;
   addTask: (title: string) => void;
@@ -182,6 +185,7 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppStoreProvider({ initial, store, children }: { initial: AppState; store: StorageLike; children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initial);
+  const [celebration, setCelebration] = useState(0);
 
   // Persist every data change.
   useEffect(() => {
@@ -197,7 +201,9 @@ export function AppStoreProvider({ initial, store, children }: { initial: AppSta
     if (pending.length === 0) return;
     handled.current = pending[pending.length - 1].seq;
     for (const { effect } of pending) {
-      if (effect.type === 'phaseEnded') announcePhaseEnd(effect.phase, effect.preset, nameRef.current);
+      if (effect.type !== 'phaseEnded') continue;
+      announcePhaseEnd(effect.phase, effect.preset, nameRef.current);
+      if (effect.phase === 'focus') setCelebration((c) => c + 1);
     }
     dispatch({ type: 'ackOutbox', upTo: handled.current });
   }, [state.outbox]);
@@ -207,6 +213,7 @@ export function AppStoreProvider({ initial, store, children }: { initial: AppSta
   const value = useMemo<AppContextValue>(
     () => ({
       state,
+      celebration,
       timer,
       completeOnboarding: (name, preset, firstTask) =>
         dispatch({ type: 'completeOnboarding', name, preset, firstTask, now: Date.now(), id: newId() }),
@@ -218,7 +225,7 @@ export function AppStoreProvider({ initial, store, children }: { initial: AppSta
       updateSettings: (patch) => dispatch({ type: 'updateSettings', ...patch }),
       dismissBanner: () => dispatch({ type: 'dismissBanner' }),
     }),
-    [state, timer],
+    [state, celebration, timer],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

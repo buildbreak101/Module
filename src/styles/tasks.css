@@ -1,0 +1,259 @@
+/* Tasks screen and the add-task form. */
+
+.add-task {
+  display: flex;
+  gap: var(--s1);
+  margin-bottom: var(--s3);
+}
+
+.add-task input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  border-radius: var(--radius-pill);
+  padding: 0 var(--s3);
+  box-shadow: var(--shadow-1);
+}
+
+.add-task .btn {
+  min-height: 52px;
+}
+
+.add-task.is-compact {
+  margin: 0;
+}
+
+.add-task.is-compact input {
+  min-height: var(--touch);
+  padding: 0 var(--s2);
+  box-shadow: none;
+}
+
+.add-task.is-compact .btn {
+  min-height: var(--touch);
+  width: var(--touch);
+  padding: 0;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 0 6px 0 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-1);
+  animation: pop-in 300ms var(--spring);
+  transition: border-color var(--t-calm) var(--ease), background var(--t-calm) var(--ease);
+}
+
+.task.is-current {
+  border-color: var(--accent);
+  background: linear-gradient(90deg, var(--accent-soft), var(--surface) 70%);
+}
+
+/* Round checkbox; the real input sits on top, invisible, so it stays accessible. */
+.task-check {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+
+.task-check input {
+  position: absolute;
+  inset: -8px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.task-check-box {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid color-mix(in srgb, var(--line) 40%, var(--muted));
+  border-radius: 50%;
+  background: var(--surface);
+  color: transparent;
+  transition: background var(--t-calm) var(--spring), border-color var(--t-calm) var(--ease), transform var(--t-calm) var(--spring);
+}
+
+.task-check-box .icon path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  transition: stroke-dashoffset 300ms 80ms var(--ease);
+}
+
+.task-check:hover .task-check-box {
+  border-color: var(--grass-strong);
+}
+
+.task-check input:focus-visible + .task-check-box {
+  outline: 3px solid color-mix(in srgb, var(--accent-strong) 60%, transparent);
+  outline-offset: 2px;
+}
+
+.task-check input:checked + .task-check-box {
+  border-color: var(--grass-strong);
+  background: var(--grass-strong);
+  color: var(--on-accent);
+  transform: scale(1.08);
+}
+
+.task-check input:checked + .task-check-box .icon path {
+  stroke-dashoffset: 0;
+}
+
+.task-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 0;
+}
+
+.task-title {
+  min-width: 0;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.task.is-done {
+  background: var(--surface-2);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.task.is-done .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.task-edit {
+  display: flex;
+}
+
+.task-edit input {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-soft);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.task-count-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Pomodoro counts as little cow spots */
+.task-count-dot {
+  width: 8px;
+  height: 7px;
+  border-radius: 50% 40% 55% 45%;
+  background: var(--cow-spot);
+}
+
+.task-count-dot:nth-child(odd) {
+  transform: rotate(25deg);
+}
+
+.task-delete {
+  color: var(--muted);
+}
+
+.task-delete:hover {
+  color: #c2554a;
+}
+
+.done-section {
+  margin-top: var(--s4);
+}
+
+.done-section summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
+  padding: 0 var(--s2) 0 10px;
+  border-radius: var(--radius-pill);
+  color: var(--text-soft);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: background var(--t-fast) var(--ease);
+}
+
+.done-section summary::-webkit-details-marker {
+  display: none;
+}
+
+.done-section summary:hover {
+  background: var(--surface-2);
+}
+
+.done-section summary .icon {
+  transform: rotate(-90deg);
+  transition: transform var(--t-calm) var(--spring);
+}
+
+.done-section[open] summary .icon {
+  transform: none;
+}
+
+.done-section[open] summary {
+  margin-bottom: var(--s1);
+}
+
+.done-count {
+  min-width: 24px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--grass-soft);
+  color: var(--grass-ink);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  .task {
+    padding-left: 10px;
+    gap: 6px;
+  }
+
+  .chip {
+    padding: 0 10px;
+  }
+}

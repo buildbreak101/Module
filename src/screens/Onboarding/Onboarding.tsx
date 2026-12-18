@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { Moo, type MooMood } from '../../components/Moo';
 import type { PresetId } from '../../domain/types';
 import { useApp } from '../../state/AppStore';
 import { StepFirstTask, StepMode, StepName, StepNotifications } from './steps';
 
 const STEPS = 4;
+const MOODS: MooMood[] = ['wave', 'paused', 'bell', 'focus'];
 
 export function Onboarding() {
   const { completeOnboarding } = useApp();
@@ -18,6 +20,7 @@ export function Onboarding() {
   return (
     <main className="onboarding">
       <div className="onboarding-card" key={step}>
+        <Moo mood={MOODS[step]} size={128} className="onboarding-moo" />
         {step === 0 && <StepName value={name} onChange={setName} onNext={next} />}
         {step === 1 && <StepMode name={name.trim()} value={preset} onChange={setPreset} onNext={next} onBack={back} />}
         {step === 2 && <StepNotifications onNext={next} onBack={back} />}
@@ -32,7 +35,7 @@ export function Onboarding() {
       </div>
       <div className="dots" aria-label={`Step ${step + 1} of ${STEPS}`}>
         {Array.from({ length: STEPS }, (_, i) => (
-          <span key={i} className={`dot${i === step ? ' is-on' : ''}`} />
+          <span key={i} className={`dot${i === step ? ' is-on' : i < step ? ' is-done' : ''}`} />
         ))}
       </div>
     </main>

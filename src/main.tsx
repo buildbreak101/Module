@@ -5,8 +5,16 @@ import { setFastMode } from './domain/presets';
 import { applyTheme } from './effects/theme';
 import { AppStoreProvider, loadInitialState } from './state/AppStore';
 import { browserStorage } from './storage/storage';
+import '@fontsource-variable/fredoka/wght.css';
+import '@fontsource-variable/nunito/wght.css';
 import './styles/tokens.css';
-import './styles/global.css';
+import './styles/base.css';
+import './styles/layout.css';
+import './styles/timer.css';
+import './styles/tasks.css';
+import './styles/history.css';
+import './styles/onboarding.css';
+import './styles/moo.css';
 
 // Dev only: `?fast=1` shortens phases to seconds. Stripped from production builds.
 if (import.meta.env.DEV && new URLSearchParams(location.search).has('fast')) {

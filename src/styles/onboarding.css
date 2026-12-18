@@ -1,0 +1,177 @@
+/* First run: one card per step, Moo on top, cow-spot progress dots. */
+
+.onboarding {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3);
+}
+
+.onboarding-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 72px var(--s4) var(--s4);
+  margin-top: 72px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-2);
+  animation: step-in 450ms var(--spring);
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.98);
+  }
+}
+
+.onboarding-moo {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -58%);
+  filter: drop-shadow(0 6px 10px rgb(74 52 24 / 0.14));
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--accent-ink);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.onboarding-title {
+  margin: 0 0 var(--s1);
+  font-size: var(--text-2xl);
+  text-align: center;
+  line-height: 1.15;
+}
+
+.onboarding-text {
+  display: block;
+  margin: 0 0 var(--s3);
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.onboarding-note {
+  margin: 0 0 var(--s3);
+  padding: 12px var(--s2);
+  border-radius: var(--radius-sm);
+  background: var(--butter-soft);
+  color: var(--text);
+  font-size: var(--text-sm);
+}
+
+.big-input {
+  width: 100%;
+  min-height: 56px !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 0 var(--s3) !important;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-align: center;
+}
+
+.onboarding-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s1);
+  margin-top: var(--s4);
+}
+
+.mode-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: var(--s2);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: left;
+  box-shadow: 0 3px 0 var(--line);
+  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--spring), box-shadow var(--t-fast) var(--ease);
+}
+
+.mode-card:hover {
+  border-color: var(--accent);
+}
+
+.mode-card:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.mode-card[aria-checked='true'] {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+  box-shadow: 0 3px 0 var(--accent-strong);
+}
+
+.mode-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.mode-card-text {
+  color: var(--text-soft);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+@media (max-width: 400px) {
+  .onboarding-card {
+    padding: 68px var(--s3) var(--s3);
+  }
+
+  .mode-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Progress dots as little cow spots */
+.dots {
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 12px;
+  height: 10px;
+  border-radius: 50% 40% 55% 45%;
+  background: var(--line);
+  transition: background var(--t-calm) var(--ease), transform var(--t-calm) var(--spring);
+}
+
+.dot:nth-child(even) {
+  transform: rotate(20deg);
+}
+
+.dot.is-done {
+  background: color-mix(in srgb, var(--cow-spot) 45%, var(--line));
+}
+
+.dot.is-on {
+  background: var(--cow-spot);
+  transform: scale(1.35) rotate(-10deg);
+}

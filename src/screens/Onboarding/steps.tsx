@@ -11,10 +11,10 @@ export function StepName({ value, onChange, onNext }: { value: string; onChange:
         if (value.trim()) onNext();
       }}
     >
-      <p className="eyebrow">Welcome</p>
-      <h1 className="onboarding-title">A quiet place to focus.</h1>
+      <p className="eyebrow">Welcome to PoMoo</p>
+      <h1 className="onboarding-title">Hi, I’m Moo!</h1>
       <label htmlFor="onboarding-name" className="onboarding-text">
-        What should I call you?
+        I’ll keep you company while you focus. What should I call you?
       </label>
       <input
         id="onboarding-name"
@@ -45,15 +45,15 @@ interface ModeProps {
 }
 
 const MODE_TEXT: Record<PresetId, string> = {
-  '25/5': 'Short and steady. Good for most work.',
-  '50/10': 'Longer stretches for deep work.',
+  '25/5': 'Little and often. Good for most work.',
+  '50/10': 'Long, deep stretches for big tasks.',
 };
 
 export function StepMode({ name, value, onChange, onNext, onBack }: ModeProps) {
   return (
     <div>
       <p className="eyebrow">Hi, {name}</p>
-      <h1 className="onboarding-title">Pick your rhythm.</h1>
+      <h1 className="onboarding-title">How do you like to graze?</h1>
       <p className="onboarding-text">You can switch any time, and change the default later in Settings.</p>
       <div className="mode-cards" role="radiogroup" aria-label="Default mode">
         {PRESET_IDS.map((p) => (
@@ -91,9 +91,9 @@ export function StepNotifications({ onNext, onBack }: { onNext: () => void; onBa
   return (
     <div>
       <p className="eyebrow">Notifications</p>
-      <h1 className="onboarding-title">A gentle nudge when it’s time.</h1>
+      <h1 className="onboarding-title">Can I ring my bell?</h1>
       <p className="onboarding-text">
-        So you can work in another tab and still know when a focus session or break ends. Nothing else, ever.
+        I’ll only ring when a focus session or break ends, so you can work in another tab. Nothing else, ever.
       </p>
       {status === 'granted' && <p className="onboarding-note">Notifications are on.</p>}
       {status === 'denied' && (
@@ -153,7 +153,7 @@ export function StepFirstTask({ value, onChange, onBack, onFinish }: FirstTaskPr
       }}
     >
       <p className="eyebrow">Optional</p>
-      <h1 className="onboarding-title">What’s first?</h1>
+      <h1 className="onboarding-title">What’s first on the menu?</h1>
       <label htmlFor="onboarding-task" className="onboarding-text">
         Add a task to link your first sessions to, or skip this for now.
       </label>

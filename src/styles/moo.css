@@ -1,0 +1,259 @@
+/* Moo's little animations. All of them stop under prefers-reduced-motion (see base.css). */
+
+.moo {
+  display: block;
+  overflow: visible;
+}
+
+/* Only the animated groups measure transforms from their own box; shapes with SVG
+   transform attributes (the rotated ears) must keep the default view box. */
+.moo-head,
+.moo-eyes,
+.moo-ear,
+.moo-zzz text,
+.moo-hearts path,
+.moo-milk,
+.moo-hoof,
+.moo-bell,
+.moo-pencil {
+  transform-box: fill-box;
+}
+
+.moo-stroke {
+  stroke: var(--cow-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Breathing: the whole head rises and falls gently */
+.moo-head {
+  transform-origin: 50% 100%;
+  animation: moo-breathe 4s ease-in-out infinite;
+}
+
+.moo-paused .moo-head {
+  animation: none;
+}
+
+@keyframes moo-breathe {
+  50% {
+    transform: translateY(-1.5px) scale(1.01);
+  }
+}
+
+.moo-sleep .moo-head {
+  animation-duration: 5.5s;
+}
+
+/* Blink every few seconds */
+.moo-eyes {
+  transform-origin: center;
+  animation: moo-blink 5s infinite;
+}
+
+@keyframes moo-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* An occasional ear flick */
+.moo-ear-left {
+  transform-origin: 90% 50%;
+  animation: moo-ear 7s ease-in-out infinite;
+}
+
+.moo-ear-right {
+  transform-origin: 10% 50%;
+  animation: moo-ear-r 9s ease-in-out infinite;
+}
+
+@keyframes moo-ear {
+  0%,
+  88%,
+  100% {
+    transform: rotate(0);
+  }
+  91% {
+    transform: rotate(-14deg);
+  }
+  94% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes moo-ear-r {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0);
+  }
+  83% {
+    transform: rotate(14deg);
+  }
+  86% {
+    transform: rotate(-4deg);
+  }
+}
+
+.moo-cheer .moo-ear-left {
+  animation: moo-ear-up-l 600ms var(--spring) both;
+}
+
+.moo-cheer .moo-ear-right {
+  animation: moo-ear-up-r 600ms var(--spring) both;
+}
+
+@keyframes moo-ear-up-l {
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes moo-ear-up-r {
+  to {
+    transform: rotate(-16deg);
+  }
+}
+
+/* Cheering: a happy hop */
+.moo-cheer .moo-head {
+  animation: moo-hop 700ms var(--spring) 2;
+}
+
+@keyframes moo-hop {
+  40% {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+  70% {
+    transform: translateY(0) rotate(2deg);
+  }
+}
+
+/* Floating z's while napping */
+.moo-zzz text {
+  opacity: 0;
+  animation: moo-z 3.6s ease-in-out infinite;
+}
+
+.moo-zzz text:nth-child(2) {
+  animation-delay: 1.2s;
+}
+
+.moo-zzz text:nth-child(3) {
+  animation-delay: 2.4s;
+}
+
+@keyframes moo-z {
+  0% {
+    opacity: 0;
+    transform: translate(-4px, 6px);
+  }
+  30%,
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, -6px);
+  }
+}
+
+/* Hearts pop out when cheering */
+.moo-hearts path {
+  transform-origin: center;
+  animation: moo-heart 900ms var(--spring) both;
+}
+
+.moo-hearts path:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.moo-hearts path:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+@keyframes moo-heart {
+  from {
+    opacity: 0;
+    transform: scale(0) translateY(6px);
+  }
+}
+
+/* Sipping milk on a break */
+.moo-milk {
+  transform-origin: 50% 100%;
+  animation: moo-sip 3s ease-in-out infinite;
+}
+
+@keyframes moo-sip {
+  50% {
+    transform: translateY(-2px) rotate(-3deg);
+  }
+}
+
+/* Waving hello */
+.moo-hoof {
+  transform-origin: 50% 100%;
+  animation: moo-wave 1.4s ease-in-out infinite;
+}
+
+@keyframes moo-wave {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+/* Ringing the cowbell */
+.moo-bell {
+  transform-origin: 50% 0%;
+  animation: moo-ring 2.4s ease-in-out infinite;
+}
+
+@keyframes moo-ring {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  66% {
+    transform: rotate(12deg);
+  }
+  74% {
+    transform: rotate(-10deg);
+  }
+  82% {
+    transform: rotate(6deg);
+  }
+  90% {
+    transform: rotate(-3deg);
+  }
+}
+
+/* The pencil wiggles as if Moo is thinking */
+.moo-pencil {
+  transform-origin: 50% 100%;
+  animation: moo-think 3s ease-in-out infinite;
+}
+
+@keyframes moo-think {
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+/* The logo Moo stays still apart from blinking */
+.logo-mark .moo-head,
+.logo-mark .moo-ear {
+  animation: none;
+}

@@ -1,4 +1,6 @@
 import { AddTaskForm } from '../components/AddTaskForm';
+import { ChevronIcon } from '../components/icons';
+import { Moo } from '../components/Moo';
 import { TaskItem } from '../components/TaskItem';
 import { pomodorosByTask } from '../domain/stats';
 import type { Task } from '../domain/types';
@@ -25,19 +27,29 @@ export function TasksScreen() {
   );
 
   return (
-    <section className="screen">
+    <section className="screen narrow">
       <h1 className="screen-title">Tasks</h1>
       <AddTaskForm onAdd={addTask} />
 
       {open.length === 0 ? (
-        <p className="empty">{done.length ? 'Everything’s done. Nice.' : 'Add something you’d like to focus on.'}</p>
+        <div className="empty">
+          <Moo mood={done.length ? 'happy' : 'paused'} size={104} />
+          <p>
+            {done.length
+              ? 'All done! Moo is very proud of you.'
+              : 'Nothing on the menu yet. Add a task to get grazing.'}
+          </p>
+        </div>
       ) : (
         <ul className="task-list">{open.map(item)}</ul>
       )}
 
       {done.length > 0 && (
         <details className="done-section">
-          <summary>Done ({done.length})</summary>
+          <summary>
+            <ChevronIcon size={18} />
+            Done <span className="done-count">{done.length}</span>
+          </summary>
           <ul className="task-list">{done.map(item)}</ul>
         </details>
       )}

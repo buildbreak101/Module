@@ -1,5 +1,6 @@
 import { PRESET_IDS, phaseMinutes } from '../domain/presets';
 import type { PresetId } from '../domain/types';
+import { Segmented } from './Segmented';
 
 interface Props {
   value: PresetId;
@@ -10,19 +11,20 @@ interface Props {
 
 export function PresetToggle({ value, onChange, disabled, label }: Props) {
   return (
-    <div className="segmented" role="group" aria-label={label}>
-      {PRESET_IDS.map((p) => (
-        <button
-          key={p}
-          type="button"
-          aria-pressed={p === value}
-          disabled={disabled}
-          onClick={() => onChange(p)}
-        >
-          {phaseMinutes(p, 'focus')} / {phaseMinutes(p, 'break')}
-          <span className="segmented-unit"> min</span>
-        </button>
-      ))}
-    </div>
+    <Segmented
+      label={label}
+      value={value}
+      onChange={onChange}
+      disabled={disabled}
+      options={PRESET_IDS.map((p) => ({
+        value: p,
+        label: (
+          <>
+            {phaseMinutes(p, 'focus')} / {phaseMinutes(p, 'break')}
+            <span className="segmented-unit"> min</span>
+          </>
+        ),
+      }))}
+    />
   );
 }

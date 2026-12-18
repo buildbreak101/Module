@@ -2,7 +2,7 @@ import type { Theme } from '../domain/types';
 
 const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)');
 
-const BAR_COLOR = { light: '#f7f5f0', dark: '#1b1c1a' } as const;
+const BAR_COLOR = { light: '#fbf6ec', dark: '#1e2420' } as const;
 
 export function resolveTheme(theme: Theme): 'light' | 'dark' {
   if (theme !== 'system') return theme;
