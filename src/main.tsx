@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { Analytics } from '@vercel/analytics/react';
 import { App } from './App';
 import { setFastMode } from './domain/presets';
 import { applyTheme } from './effects/theme';
@@ -30,6 +31,8 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AppStoreProvider initial={initial} store={store}>
       <App />
+      {/* Anonymous, cookieless page views on Vercel. In dev it only logs to the console. */}
+      <Analytics />
     </AppStoreProvider>
   </StrictMode>,
 );

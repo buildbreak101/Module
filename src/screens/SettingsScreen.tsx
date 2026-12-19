@@ -151,7 +151,7 @@ export function SettingsScreen() {
 
       <div className="about">
         <Moo mood="sleep" size={72} />
-        <p className="version">PoMoo {APP_VERSION} · Your data stays in this browser.</p>
+        <p className="version">PoMoo {APP_VERSION} · Your tasks and history stay in this browser.</p>
       </div>
     </section>
   );
